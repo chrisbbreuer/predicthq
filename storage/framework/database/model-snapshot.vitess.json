@@ -7031,6 +7031,14 @@
               "status"
             ],
             "type": "index"
+          },
+          {
+            "name": "ingest_runs_status_finished",
+            "columns": [
+              "status",
+              "finished_at"
+            ],
+            "type": "index"
           }
         ]
       },

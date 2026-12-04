@@ -34,6 +34,10 @@ export default defineModel({
     // "When did this provider last succeed?" — the staleness query.
     { name: 'ingest_runs_provider_started', columns: ['provider', 'started_at'] },
     { name: 'ingest_runs_status', columns: ['status'] },
+    // The health check's "when did ingest last succeed?" — MAX(finished_at)
+    // over success/partial. Without it that scans every run (7.6M rows by
+    // Dec 2026) and outlives the query timeout, so /api/health hangs.
+    { name: 'ingest_runs_status_finished', columns: ['status', 'finished_at'] },
   ],
 
   attributes: {
