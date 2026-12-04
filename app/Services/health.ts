@@ -146,13 +146,17 @@ async function checkIngest(db: Database): Promise<Check> {
     // still arriving" that is fresh data, and counting only clean runs
     // reported a board updating every fifteen seconds as stalled whenever
     // one geo-blocked book refused us.
-    const row = await db.query<{ last_at: string | null }>(`
-      SELECT MAX(finished_at) AS last_at
-      FROM ingest_runs
-      WHERE status IN ('success', 'partial')
-    `).get()
+    //
+    // One MAX per status, not `status IN (...)`: with the IN list MySQL
+    // range-scans every success/partial entry of ingest_runs_status_finished
+    // (8M rows, several seconds), while an equality reads one index entry.
+    const lastAt = async (status: string) => (await db.prepare<{ last_at: string | null }>(
+      'SELECT MAX(finished_at) AS last_at FROM ingest_runs WHERE status = ?',
+    ).get(status))?.last_at || ''
+    const [success, partial] = await Promise.all([lastAt('success'), lastAt('partial')])
+    const row = { last_at: success > partial ? success : partial }
 
-    if (!row?.last_at)
+    if (!row.last_at)
       return { name: 'ingest', status: 'degraded', detail: 'no successful run on record', required: false }
 
     const ageMinutes = Math.round((Date.now() - Date.parse(row.last_at)) / 60_000)
