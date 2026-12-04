@@ -6,6 +6,7 @@ import { log } from '@stacksjs/logging'
 import { response } from '@stacksjs/router'
 import { socialHandoffRedirect } from '@stacksjs/socials'
 import { oauthContextCookie, readSignupContext } from '../../Support/signup-context'
+import { nameContainsLink } from '../../Support/signup-guard'
 import { socialProvider } from '../../Support/auth'
 
 /**
@@ -100,8 +101,12 @@ export default new Action({
       return oauthFailure(name, 'noemail')
     }
 
+    // A link in the name is how signup spam reaches other people through an
+    // app's own pages and mail. Apple's name arrives unsigned in the callback
+    // body, so it is not the provider's word either: fall back to the address.
+    const offeredName = String(profile?.name || profile?.nickname || nameFromCallbackBody(request) || '')
     const displayName = String(
-      profile?.name || profile?.nickname || nameFromCallbackBody(request) || email.split('@')[0],
+      (nameContainsLink(offeredName) ? '' : offeredName) || email.split('@')[0],
     ).slice(0, 60)
     const db = new Database()
 
