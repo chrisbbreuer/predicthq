@@ -44,10 +44,84 @@ function parameters(values: unknown[]): unknown[] {
   return flattened.map(databaseValue)
 }
 
+function isPostgres(): boolean {
+  return (process.env.DB_CONNECTION || '').toLowerCase() === 'postgres'
+}
+
+const TABLES_WITHOUT_ID = new Set([
+  'oauth_auth_codes',
+  'oauth_authorization_requests',
+  'oauth_flows',
+  'queue_circuit_state',
+  'queue_workers',
+  'role_permissions',
+  'sportsbook_capture_budget',
+  'sportsbook_quote_observations',
+  'two_factor_pending_secrets',
+  'two_factor_recovery_codes',
+  'user_permissions',
+  'user_roles',
+  'winner_quote_archives',
+])
+
+function toPostgresPlaceholders(sql: string): string {
+  let out = ''
+  let paramIdx = 0
+  let inSingle = false
+  let inDouble = false
+  for (let i = 0; i < sql.length; i++) {
+    const ch = sql[i]!
+    if (ch === '\'' && !inDouble) {
+      out += ch
+      if (inSingle && sql[i + 1] === '\'') {
+        out += '\''
+        i++
+      }
+      else {
+        inSingle = !inSingle
+      }
+      continue
+    }
+    if (ch === '"' && !inSingle) {
+      inDouble = !inDouble
+      out += ch
+      continue
+    }
+    if (!inSingle && !inDouble && ch === '?') {
+      const numMatch = /^\?(\d+)/.exec(sql.slice(i))
+      if (numMatch) {
+        out += `$${numMatch[1]}`
+        i += numMatch[0].length - 1
+      }
+      else {
+        paramIdx++
+        out += `$${paramIdx}`
+      }
+      continue
+    }
+    out += ch
+  }
+  return out
+}
+
 function portableSql(sql: string): string {
+  if (isPostgres())
+    return toPostgresPlaceholders(sql)
   // SQLite accepts numbered positional parameters (`?1`), whereas the
   // MySQL wire protocol used by Vitess uses ordinary `?` placeholders.
   return sql.replace(/\?\d+/g, '?')
+}
+
+function withPostgresReturning(sql: string): string {
+  if (!isPostgres() || /\bRETURNING\b/i.test(sql))
+    return sql
+  const m = /^\s*INSERT\s+INTO\s+["`]?([a-zA-Z0-9_]+)["`]?/i.exec(sql)
+  if (!m)
+    return sql
+  const table = m[1]!.toLowerCase()
+  if (TABLES_WITHOUT_ID.has(table))
+    return sql
+  return `${sql.replace(/;\s*$/, '')} RETURNING id`
 }
 
 function resultRows<T>(result: unknown): T[] {
@@ -61,10 +135,19 @@ function resultRows<T>(result: unknown): T[] {
 }
 
 function runResult(result: unknown): RunResult {
+  if (Array.isArray(result)) {
+    const first = result[0] && typeof result[0] === 'object' ? result[0] as Record<string, unknown> : {}
+    return {
+      changes: Number((result as unknown as { count?: unknown }).count ?? result.length),
+      lastInsertRowid: Number(first.id ?? first.lastInsertRowid ?? 0),
+    }
+  }
   const record = result && typeof result === 'object' ? result as Record<string, unknown> : {}
+  const rows = Array.isArray(record.rows) ? record.rows as Array<Record<string, unknown>> : []
+  const firstId = rows[0]?.id
   return {
-    changes: Number(record.affectedRows ?? record.changes ?? record.rowCount ?? 0),
-    lastInsertRowid: Number(record.lastInsertRowid ?? record.insertId ?? record.last_insert_id ?? 0),
+    changes: Number(record.affectedRows ?? record.changes ?? record.rowCount ?? record.count ?? rows.length ?? 0),
+    lastInsertRowid: Number(record.lastInsertRowid ?? record.insertId ?? record.last_insert_id ?? firstId ?? 0),
   }
 }
 
@@ -80,7 +163,7 @@ export class Statement<T = Record<string, unknown>> {
   }
 
   async run(...values: unknown[]): Promise<RunResult> {
-    return runResult(await this.executor.unsafe(portableSql(this.sql), parameters(values)).execute())
+    return runResult(await this.executor.unsafe(withPostgresReturning(portableSql(this.sql)), parameters(values)).execute())
   }
 }
 

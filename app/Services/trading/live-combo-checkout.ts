@@ -173,10 +173,13 @@ async function reconcile(db: Database, id: number, raw: string, intent: Checkout
 
 /** Read receipts by owner even after the original suggestions have expired. */
 export async function comboCheckoutReceipts(db: Database, userId: number) {
+  const phaseFilter = (process.env.DB_CONNECTION || '').toLowerCase() === 'postgres'
+    ? `(c.payload::jsonb ->> 'phase') IN ('submitting', 'submitted')`
+    : `REPLACE(JSON_EXTRACT(c.payload, '$.phase'), '"', '') IN ('submitting', 'submitted')`
   const rows = await db.query<{ id: number, legs: string, payload: string, updated_at: string }>(`
     SELECT s.id, s.legs, c.payload, c.updated_at
     FROM suggestion_checkouts c JOIN bet_suggestions s ON s.id = c.bet_suggestion_id
-    WHERE s.user_id = ? AND REPLACE(JSON_EXTRACT(c.payload, '$.phase'), '"', '') IN ('submitting', 'submitted')
+    WHERE s.user_id = ? AND ${phaseFilter}
     ORDER BY c.updated_at DESC, s.id DESC LIMIT 8
   `).all(userId)
   if (!rows.length)
