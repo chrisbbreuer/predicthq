@@ -20,9 +20,11 @@ export default defineModel({
     useTimestamps: true,
   },
 
-  // Natural key — the ingest upserts rely on this for dedupe.
+  // Natural key + hot query paths discovered via pg_stat_statements (2.2M+ rows).
   indexes: [
     { name: 'venue_external_id', columns: ['venue', 'externalId'], unique: true },
+    { name: 'prediction_markets_venue_status_updated', columns: ['venue', 'status', 'updated_at'] },
+    { name: 'prediction_markets_status_volume_id', columns: ['status', 'volume', 'id'] },
   ],
 
   attributes: {

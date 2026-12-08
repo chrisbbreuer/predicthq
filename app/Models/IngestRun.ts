@@ -38,6 +38,8 @@ export default defineModel({
     // over success/partial. Without it that scans every run (7.6M rows by
     // Dec 2026) and outlives the query timeout, so /api/health hangs.
     { name: 'ingest_runs_status_finished', columns: ['status', 'finished_at'] },
+    // Per-(provider, kind) latest-status & distinct loop queries (9.5M+ rows).
+    { name: 'ingest_runs_provider_kind_id', columns: ['provider', 'kind', 'id'] },
   ],
 
   attributes: {
