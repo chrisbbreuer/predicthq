@@ -55,11 +55,18 @@ interface PendingFill {
  * pass leaves is still unscored for the next one.
  */
 async function unscoredSettledFills(db: Database): Promise<PendingFill[]> {
+  // Drive from settled prediction_markets with a non-empty result and probe
+  // market_trades via EXISTS (index-only on partial index WHERE is_winner = -1).
+  // Avoids materialising/hashing millions of distinct unscored market_trades
+  // rows (which previously spilled >10 GB to temp disk on Postgres).
   const markets = await db.query<{ id: number, result: string }>(`
     SELECT pm.id, pm.result
-    FROM (SELECT DISTINCT prediction_market_id AS id FROM market_trades WHERE is_winner = -1) pending
-    JOIN prediction_markets pm ON pm.id = pending.id
+    FROM prediction_markets pm
     WHERE pm.status = 'settled' AND pm.result != ''
+      AND EXISTS (
+        SELECT 1 FROM market_trades mt
+        WHERE mt.prediction_market_id = pm.id AND mt.is_winner = -1
+      )
     LIMIT ?
   `).all(SETTLEMENT_MARKETS)
 

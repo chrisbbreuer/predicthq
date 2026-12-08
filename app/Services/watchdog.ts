@@ -80,25 +80,58 @@ export async function runWatchdog(db: Database, now: Date = new Date()): Promise
  * kind. A provider failing every minute has a very recent run and no
  * fresh data, and reading recency alone would call that healthy.
  */
-export async function findStalls(db: Database, now: Date = new Date()): Promise<Stall[]> {
-  const rows = await db.query<{
-    provider: string
-    kind: string
-    status: string
-    last_success: string | null
-  }>(`
-    SELECT
-      provider,
-      kind,
-      (
-        SELECT status FROM ingest_runs latest
-        WHERE latest.provider = runs.provider AND latest.kind = runs.kind
-        ORDER BY latest.id DESC LIMIT 1
-      ) AS status,
-      MAX(CASE WHEN status IN ('success', 'partial') THEN finished_at END) AS last_success
-    FROM ingest_runs runs
-    GROUP BY provider, kind
+const isPostgres = () => ['postgres', 'postgresql', 'pgsql'].includes((process.env.DB_CONNECTION || '').toLowerCase())
+
+/**
+ * Distinct `(provider, kind)` loops using a Postgres recursive loose index scan
+ * over `ingest_runs_provider_kind_id_idx` (~20 index seeks instead of a 9.5M-row
+ * GROUP BY scan). Falls back to standard GROUP BY on SQLite/MySQL.
+ */
+async function distinctLoops(db: Database): Promise<Array<{ provider: string, kind: string }>> {
+  if (!isPostgres()) {
+    return await db.query<{ provider: string, kind: string }>(
+      'SELECT provider, kind FROM ingest_runs GROUP BY provider, kind',
+    ).all()
+  }
+
+  return await db.query<{ provider: string, kind: string }>(`
+    WITH RECURSIVE loops AS (
+      (SELECT provider, kind FROM ingest_runs ORDER BY provider, kind LIMIT 1)
+      UNION ALL
+      SELECT next_loop.provider, next_loop.kind
+      FROM loops l
+      CROSS JOIN LATERAL (
+        SELECT r.provider, r.kind
+        FROM ingest_runs r
+        WHERE (r.provider, r.kind) > (l.provider, l.kind)
+        ORDER BY r.provider, r.kind
+        LIMIT 1
+      ) next_loop
+    )
+    SELECT provider, kind FROM loops
   `).all()
+}
+
+export async function findStalls(db: Database, now: Date = new Date()): Promise<Stall[]> {
+  const loops = await distinctLoops(db)
+  const rows: Array<{ provider: string, kind: string, status: string, last_success: string | null }> = []
+
+  for (const loop of loops) {
+    const [latest, lastOk] = await Promise.all([
+      db.prepare<{ status: string }>(
+        'SELECT status FROM ingest_runs WHERE provider = ? AND kind = ? ORDER BY id DESC LIMIT 1',
+      ).get(loop.provider, loop.kind),
+      db.prepare<{ last_success: string | null }>(
+        'SELECT finished_at AS last_success FROM ingest_runs WHERE provider = ? AND kind = ? AND status IN (\'success\', \'partial\') ORDER BY finished_at DESC LIMIT 1',
+      ).get(loop.provider, loop.kind),
+    ])
+    rows.push({
+      provider: loop.provider,
+      kind: loop.kind,
+      status: latest?.status ?? 'unknown',
+      last_success: lastOk?.last_success ?? null,
+    })
+  }
 
   const stalls: Stall[] = []
 
@@ -254,11 +287,7 @@ export async function operatorId(db: Database): Promise<number | null> {
 }
 
 async function countLoops(db: Database): Promise<number> {
-  const row = await db.query<{ n: number }>(
-    'SELECT COUNT(*) AS n FROM (SELECT 1 FROM ingest_runs GROUP BY provider, kind) AS loops',
-  ).get()
-
-  return Number(row?.n ?? 0)
+  return (await distinctLoops(db)).length
 }
 
 function message(error: unknown): string {
