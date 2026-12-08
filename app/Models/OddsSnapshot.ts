@@ -38,14 +38,13 @@ export default defineModel({
   },
 
   indexes: [
-    // Idempotency: one observation per quote per instant.
+    // Idempotency and history scan: one observation per quote per instant
+    // (also serves newest-first history scans on selection_id, bookmaker_id, captured_at).
     {
       name: 'odds_snapshots_selection_bookmaker_captured',
       columns: ['selection_id', 'bookmaker_id', 'captured_at'],
       unique: true,
     },
-    // The history scan: newest-first for one quote.
-    { name: 'odds_snapshots_quote_time', columns: ['selection_id', 'bookmaker_id', 'captured_at'] },
     // The movement feed: everything that moved recently, across books.
     { name: 'odds_snapshots_captured', columns: ['captured_at'] },
   ],
