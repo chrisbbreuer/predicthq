@@ -251,32 +251,53 @@ export async function labelSnapshots(db: Database): Promise<number> {
     return 0
 
   let labelled = 0
+  const CHUNK_SIZE = 500
+  const ts = nowIso()
 
-  await db.transaction(async (transaction) => {
-    const closing = transaction.prepare<{ best_close: number | null, fair_close: number | null }>(`
-      SELECT MAX(price) AS best_close, AVG(fair_prob) AS fair_close
-      FROM closing_lines WHERE selection_id = ?
-    `)
-    const update = transaction.prepare(`
-      UPDATE feature_snapshots
-      SET label = ?, closing_fair_prob = ?, clv_pct = ?, labelled_at = ?, updated_at = ?
-      WHERE id = ?
-    `)
-    for (const row of pending) {
-      const close = await closing.get(row.selection_id)
+  // Pre-fetch closing lines in chunks instead of N+1 queries inside one giant
+  // transaction (which held a Postgres transaction open for 10+ minutes when
+  // backfilling tens of thousands of snapshots).
+  const uniqueSelectionIds = [...new Set(pending.map(r => r.selection_id))]
+  const closeBySelection = new Map<number, { best_close: number | null, fair_close: number | null }>()
+  for (let i = 0; i < uniqueSelectionIds.length; i += CHUNK_SIZE) {
+    const chunkIds = uniqueSelectionIds.slice(i, i + CHUNK_SIZE)
+    const placeholders = chunkIds.map(() => '?').join(', ')
+    const rows = await db.prepare<{ selection_id: number, best_close: number | null, fair_close: number | null }>(`
+      SELECT selection_id, MAX(price) AS best_close, AVG(fair_prob) AS fair_close
+      FROM closing_lines
+      WHERE selection_id IN (${placeholders})
+      GROUP BY selection_id
+    `).all(...chunkIds)
+    for (const r of rows)
+      closeBySelection.set(Number(r.selection_id), { best_close: r.best_close, fair_close: r.fair_close })
+  }
 
-      // CLV: how the price we saw compares to the price the market closed
-      // at. Positive means we had the better side of the line — the
-      // fastest-converging evidence that an estimate carried real edge,
-      // long before win rate says anything reliable.
-      const clv = close?.best_close && row.best_price > 0
-        ? (row.best_price / close.best_close - 1) * 100
-        : 0
+  // Commit in bounded chunks so autovacuum and concurrent writers are never
+  // blocked behind a multi-minute transaction.
+  for (let i = 0; i < pending.length; i += CHUNK_SIZE) {
+    const chunk = pending.slice(i, i + CHUNK_SIZE)
+    await db.transaction(async (transaction) => {
+      const update = transaction.prepare(`
+        UPDATE feature_snapshots
+        SET label = ?, closing_fair_prob = ?, clv_pct = ?, labelled_at = ?, updated_at = ?
+        WHERE id = ?
+      `)
+      for (const row of chunk) {
+        const close = closeBySelection.get(Number(row.selection_id))
 
-      await update.run(row.outcome, close?.fair_close ?? 0, clv, nowIso(), nowIso(), row.id)
-      labelled++
-    }
-  })
+        // CLV: how the price we saw compares to the price the market closed
+        // at. Positive means we had the better side of the line — the
+        // fastest-converging evidence that an estimate carried real edge,
+        // long before win rate says anything reliable.
+        const clv = close?.best_close && row.best_price > 0
+          ? (row.best_price / close.best_close - 1) * 100
+          : 0
+
+        await update.run(row.outcome, close?.fair_close ?? 0, clv, ts, ts, row.id)
+        labelled++
+      }
+    })
+  }
 
   return labelled
 }
