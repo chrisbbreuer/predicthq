@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "team_standings" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "wins" REAL default 0,

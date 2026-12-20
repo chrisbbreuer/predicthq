@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `manufacturers` (
   `id` bigint PRIMARY KEY auto_increment,
   `manufacturer` varchar(100) not null,

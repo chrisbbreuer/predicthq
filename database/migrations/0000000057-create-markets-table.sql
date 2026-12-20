@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "markets" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "market_type" TEXT not null default 'h2h',

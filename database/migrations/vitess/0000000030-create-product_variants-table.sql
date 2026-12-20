@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `product_variants` (
   `id` bigint PRIMARY KEY auto_increment,
   `variant` varchar(100) not null,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "sports" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "slug" TEXT not null,

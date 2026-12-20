@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `trading_halts` (
   `id` bigint PRIMARY KEY auto_increment,
   `active` tinyint(1),

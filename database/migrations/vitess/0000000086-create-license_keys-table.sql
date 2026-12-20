@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `license_keys` (
   `id` bigint PRIMARY KEY auto_increment,
   `key` varchar(255) not null,

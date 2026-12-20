@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "dead_letter_jobs" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "uuid" TEXT not null,

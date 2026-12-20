@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "prediction_markets" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "venue" TEXT,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "market_traders" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "venue" TEXT,

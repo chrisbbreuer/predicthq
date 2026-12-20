@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `event_sources` (
   `id` bigint PRIMARY KEY auto_increment,
   `provider` varchar(40) not null,

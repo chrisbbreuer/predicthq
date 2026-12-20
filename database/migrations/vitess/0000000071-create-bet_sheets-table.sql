@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `bet_sheets` (
   `id` bigint PRIMARY KEY auto_increment,
   `name` varchar(120),

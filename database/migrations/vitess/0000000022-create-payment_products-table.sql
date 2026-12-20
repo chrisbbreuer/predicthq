@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `payment_products` (
   `id` bigint PRIMARY KEY auto_increment,
   `name` varchar(512) not null,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `receipts` (
   `id` bigint PRIMARY KEY auto_increment,
   `printer` varchar(100),

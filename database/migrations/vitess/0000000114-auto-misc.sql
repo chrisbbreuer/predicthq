@@ -1,3 +1,4 @@
+-- qb:generated
 ALTER TABLE `ai_insights` MODIFY COLUMN `selection_id` bigint;
 ALTER TABLE `ai_insights` MODIFY COLUMN `market_event_id` bigint;
 ALTER TABLE `ai_insights` MODIFY COLUMN `caveats` text default ('');

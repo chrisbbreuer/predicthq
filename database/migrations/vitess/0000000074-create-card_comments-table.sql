@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `card_comments` (
   `id` bigint PRIMARY KEY auto_increment,
   `card_id` bigint not null REFERENCES `cards`(`id`),

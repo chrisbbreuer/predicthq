@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `errors` (
   `id` bigint PRIMARY KEY auto_increment,
   `type` varchar(255) not null,

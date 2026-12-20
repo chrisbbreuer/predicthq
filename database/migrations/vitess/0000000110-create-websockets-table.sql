@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `websockets` (
   `id` bigint PRIMARY KEY auto_increment,
   `type` ENUM('disconnection', 'error', 'success') not null,

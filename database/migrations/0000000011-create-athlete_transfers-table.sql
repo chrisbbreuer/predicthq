@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "athlete_transfers" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "from_sports_team_id" INTEGER default 0,

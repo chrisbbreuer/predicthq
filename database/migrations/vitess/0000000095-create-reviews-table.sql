@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `reviews` (
   `id` bigint PRIMARY KEY auto_increment,
   `rating` integer not null,

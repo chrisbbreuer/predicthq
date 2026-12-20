@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `book_market_coverage` (
   `id` bigint PRIMARY KEY auto_increment,
   `market_type` varchar(40) not null,

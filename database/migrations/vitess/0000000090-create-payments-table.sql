@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `payments` (
   `id` bigint PRIMARY KEY auto_increment,
   `amount` integer not null,

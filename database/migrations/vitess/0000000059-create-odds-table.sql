@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `odds` (
   `id` bigint PRIMARY KEY auto_increment,
   `price` decimal(10,2) not null,

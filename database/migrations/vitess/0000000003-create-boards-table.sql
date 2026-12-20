@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `boards` (
   `id` bigint PRIMARY KEY auto_increment,
   `name` varchar(120) not null,

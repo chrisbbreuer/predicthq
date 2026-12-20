@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `market_notes` (
   `id` bigint PRIMARY KEY auto_increment,
   `prediction_market_id` bigint REFERENCES `prediction_markets`(`id`),

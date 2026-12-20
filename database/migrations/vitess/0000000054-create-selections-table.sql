@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `selections` (
   `id` bigint PRIMARY KEY auto_increment,
   `label` varchar(120) not null,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `carts` (
   `id` bigint PRIMARY KEY auto_increment,
   `status` ENUM('active', 'abandoned', 'converted', 'expired') default 'active',

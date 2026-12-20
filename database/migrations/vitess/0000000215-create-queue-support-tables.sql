@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `dead_letter_jobs` (
   `id` bigint PRIMARY KEY auto_increment,
   `uuid` varchar(255) not null,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "athlete_career_records" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "provider" TEXT not null,

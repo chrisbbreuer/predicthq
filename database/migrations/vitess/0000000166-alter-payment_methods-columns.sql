@@ -1,1 +1,2 @@
+-- qb:generated
 ALTER TABLE `payment_methods` ADD CONSTRAINT `payment_methods_user_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`);

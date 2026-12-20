@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "labels" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "board_id" INTEGER not null REFERENCES "boards"("id"),

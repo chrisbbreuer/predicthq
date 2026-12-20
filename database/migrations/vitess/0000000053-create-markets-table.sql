@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `markets` (
   `id` bigint PRIMARY KEY auto_increment,
   `market_type` varchar(40) not null default 'h2h',

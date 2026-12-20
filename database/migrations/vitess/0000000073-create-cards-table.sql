@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `cards` (
   `id` bigint PRIMARY KEY auto_increment,
   `column_id` integer not null,

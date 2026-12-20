@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `email_list_subscribers` (
   `id` bigint PRIMARY KEY auto_increment,
   `email_list_id` bigint not null REFERENCES `email_lists`(`id`),

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "team_injury_reports" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "sports_team_id" INTEGER,

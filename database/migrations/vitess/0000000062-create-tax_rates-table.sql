@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `tax_rates` (
   `id` bigint PRIMARY KEY auto_increment,
   `name` varchar(255) not null,

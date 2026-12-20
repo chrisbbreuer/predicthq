@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "prediction_checkpoints" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "event_ticker" TEXT NOT NULL,

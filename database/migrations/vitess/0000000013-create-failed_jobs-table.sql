@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `failed_jobs` (
   `id` bigint PRIMARY KEY auto_increment,
   `connection` varchar(100) not null,

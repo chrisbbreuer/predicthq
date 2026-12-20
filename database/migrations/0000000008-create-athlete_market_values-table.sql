@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "athlete_market_values" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "value_eur" INTEGER not null,

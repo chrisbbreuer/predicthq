@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `releases` (
   `id` bigint PRIMARY KEY auto_increment,
   `version` varchar(50) not null,

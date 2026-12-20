@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `calibration_buckets` (
   `id` bigint PRIMARY KEY auto_increment,
   `scope` varchar(40) not null default 'overall',

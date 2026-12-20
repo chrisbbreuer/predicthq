@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `categories` (
   `id` bigint PRIMARY KEY auto_increment,
   `name` varchar(50) not null,

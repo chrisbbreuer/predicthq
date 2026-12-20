@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "fair_prices" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "prob_consensus" REAL not null default 0,

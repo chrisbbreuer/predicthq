@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `digital_deliveries` (
   `id` bigint PRIMARY KEY auto_increment,
   `name` varchar(255) not null,

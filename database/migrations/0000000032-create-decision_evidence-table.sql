@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "decision_evidence" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "trade_decision_id" INTEGER REFERENCES "trade_decisions"("id"),

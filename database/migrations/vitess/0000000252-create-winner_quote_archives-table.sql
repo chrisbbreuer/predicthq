@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `winner_quote_archives` (
   `ticker` varchar(100) NOT NULL,
   `source` varchar(32) NOT NULL,

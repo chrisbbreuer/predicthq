@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `subscribers` (
   `id` bigint PRIMARY KEY auto_increment,
   `email` varchar(255) not null,

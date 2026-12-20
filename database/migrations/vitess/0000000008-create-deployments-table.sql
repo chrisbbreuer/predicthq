@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `deployments` (
   `id` bigint PRIMARY KEY auto_increment,
   `commit_hash` varchar(40) not null,

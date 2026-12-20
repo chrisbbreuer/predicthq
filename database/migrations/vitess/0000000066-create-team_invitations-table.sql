@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `team_invitations` (
   `id` bigint PRIMARY KEY auto_increment,
   `team_id` bigint not null REFERENCES `teams`(`id`),

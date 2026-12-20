@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "categorizable_models" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "category_id" INTEGER not null REFERENCES "categories"("id"),

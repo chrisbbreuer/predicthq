@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `market_events` (
   `id` bigint PRIMARY KEY auto_increment,
   `title` varchar(200) not null,

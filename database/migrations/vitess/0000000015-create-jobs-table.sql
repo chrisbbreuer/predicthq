@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `jobs` (
   `id` bigint PRIMARY KEY auto_increment,
   `queue` varchar(255) not null,

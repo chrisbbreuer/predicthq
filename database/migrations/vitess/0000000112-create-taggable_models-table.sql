@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `taggable_models` (
   `id` bigint PRIMARY KEY auto_increment,
   `taggable_id` bigint not null,

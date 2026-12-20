@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `source_documents` (
   `id` bigint PRIMARY KEY auto_increment,
   `provider` varchar(40) not null,

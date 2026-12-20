@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `query_logs` (
   `id` bigint PRIMARY KEY auto_increment,
   `query` text not null,

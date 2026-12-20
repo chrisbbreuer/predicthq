@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `shipping_rates` (
   `id` bigint PRIMARY KEY auto_increment,
   `weight_from` real not null,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `activities` (
   `id` bigint PRIMARY KEY auto_increment,
   `type` varchar(50) not null,

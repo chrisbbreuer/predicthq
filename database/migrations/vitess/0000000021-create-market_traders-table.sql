@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `market_traders` (
   `id` bigint PRIMARY KEY auto_increment,
   `venue` varchar(20),

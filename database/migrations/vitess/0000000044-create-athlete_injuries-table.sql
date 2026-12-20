@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `athlete_injuries` (
   `id` bigint PRIMARY KEY auto_increment,
   `injury_type` varchar(160) not null,

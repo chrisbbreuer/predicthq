@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "selections" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "label" TEXT not null,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `loyalty_points` (
   `id` bigint PRIMARY KEY auto_increment,
   `wallet_id` varchar(255) not null,

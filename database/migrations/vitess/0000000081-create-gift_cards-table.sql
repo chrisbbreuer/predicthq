@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `gift_cards` (
   `id` bigint PRIMARY KEY auto_increment,
   `code` varchar(50) not null,

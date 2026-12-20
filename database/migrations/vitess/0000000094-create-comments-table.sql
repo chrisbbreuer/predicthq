@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `comments` (
   `id` bigint PRIMARY KEY auto_increment,
   `author_name` varchar(100) not null,

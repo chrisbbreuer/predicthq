@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `notification_deliveries` (
   `id` bigint PRIMARY KEY auto_increment,
   `user_id` bigint REFERENCES `users`(`id`),

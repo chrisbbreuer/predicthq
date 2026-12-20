@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `sports` (
   `id` bigint PRIMARY KEY auto_increment,
   `slug` varchar(40) not null,

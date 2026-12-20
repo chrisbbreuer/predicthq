@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `sportsbook_quote_observations` (
   `selection_id` bigint NOT NULL,
   `bookmaker_id` bigint NOT NULL,

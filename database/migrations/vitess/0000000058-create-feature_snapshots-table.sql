@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `feature_snapshots` (
   `id` bigint PRIMARY KEY auto_increment,
   `captured_at` varchar(40) not null,

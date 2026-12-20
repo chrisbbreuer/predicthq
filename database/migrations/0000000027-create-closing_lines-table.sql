@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "closing_lines" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "price" REAL not null,

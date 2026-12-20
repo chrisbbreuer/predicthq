@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `pages` (
   `id` bigint PRIMARY KEY auto_increment,
   `title` varchar(255) not null,

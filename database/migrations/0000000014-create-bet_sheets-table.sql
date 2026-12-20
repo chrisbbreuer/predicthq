@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "bet_sheets" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "name" TEXT,

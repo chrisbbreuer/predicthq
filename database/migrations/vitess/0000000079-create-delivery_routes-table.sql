@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `delivery_routes` (
   `id` bigint PRIMARY KEY auto_increment,
   `driver` varchar(255) not null,

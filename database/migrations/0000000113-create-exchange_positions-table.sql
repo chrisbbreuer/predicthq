@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "exchange_positions" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "trading_strategy_id" INTEGER REFERENCES "trading_strategies"("id"),

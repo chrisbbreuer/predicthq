@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `campaign_sends` (
   `id` bigint PRIMARY KEY auto_increment,
   `campaign_id` bigint not null REFERENCES `campaigns`(`id`),

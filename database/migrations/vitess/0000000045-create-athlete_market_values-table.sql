@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `athlete_market_values` (
   `id` bigint PRIMARY KEY auto_increment,
   `value_eur` bigint not null,

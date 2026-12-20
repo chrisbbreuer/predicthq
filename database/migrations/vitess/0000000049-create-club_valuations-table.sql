@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `club_valuations` (
   `id` bigint PRIMARY KEY auto_increment,
   `squad_value_eur` decimal(10,2) default 0,

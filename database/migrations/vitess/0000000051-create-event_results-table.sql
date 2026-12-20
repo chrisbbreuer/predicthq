@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `event_results` (
   `id` bigint PRIMARY KEY auto_increment,
   `home_score` decimal(10,2) not null default 0,

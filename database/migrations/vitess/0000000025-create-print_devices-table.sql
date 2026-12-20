@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `print_devices` (
   `id` bigint PRIMARY KEY auto_increment,
   `name` varchar(100) not null,

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `exchange_accounts` (
   `id` bigint PRIMARY KEY auto_increment,
   `user_id` bigint REFERENCES `users`(`id`),

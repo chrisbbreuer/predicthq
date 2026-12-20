@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `api_keys` (
   `id` bigint PRIMARY KEY auto_increment,
   `user_id` bigint REFERENCES `users`(`id`),

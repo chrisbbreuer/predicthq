@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `trade_decisions` (
   `id` bigint PRIMARY KEY auto_increment,
   `trading_strategy_id` bigint REFERENCES `trading_strategies`(`id`),

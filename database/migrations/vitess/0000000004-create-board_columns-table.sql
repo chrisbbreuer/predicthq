@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `board_columns` (
   `id` bigint PRIMARY KEY auto_increment,
   `board_id` bigint not null REFERENCES `boards`(`id`),

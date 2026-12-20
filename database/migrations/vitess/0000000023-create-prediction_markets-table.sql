@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS `prediction_markets` (
   `id` bigint PRIMARY KEY auto_increment,
   `venue` varchar(20),

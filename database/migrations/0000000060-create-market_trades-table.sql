@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "market_trades" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "prediction_market_id" INTEGER REFERENCES "prediction_markets"("id"),

@@ -1,3 +1,4 @@
+-- qb:generated
 CREATE TABLE IF NOT EXISTS "ai_insights" (
   "id" INTEGER PRIMARY KEY AUTOINCREMENT,
   "kind" TEXT not null default 'candidate_review',
