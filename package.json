@@ -70,9 +70,9 @@
   },
   "dependencies": {
     "@polymarket/clob-client-v2": "^1.1.0",
-    "@stacksjs/stx": "0.2.913",
+    "@stacksjs/stx": "0.2.1087",
     "@ts-charts/plot": "^0.2.8",
-    "bun-plugin-stx": "0.2.913",
+    "bun-plugin-stx": "0.2.1087",
     "stacks": "0.75.628",
     "stripe": "23.0.0",
     "ts-web-scraper": "^0.1.10",
@@ -83,7 +83,13 @@
   },
   "overrides": {
     "ws": "8.21.3",
-    "@stacksjs/ts-cloud": "0.16.149"
+    "@stacksjs/ts-cloud": "0.16.149",
+    "@stacksjs/stx": "0.2.1087",
+    "bun-plugin-stx": "0.2.1087",
+    "stx-router": "0.2.1087",
+    "@stacksjs/sanitizer": "0.2.1087",
+    "@stacksjs/components": "0.2.1087",
+    "@stacksjs/desktop": "0.2.1087"
   },
   "workspaces": [
     "storage/framework",
